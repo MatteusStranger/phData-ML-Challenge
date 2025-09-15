@@ -1,0 +1,40 @@
+artifact_path: /mlflow/0/models/m-30917ac2a72c4c8e80b879c0d5e5931e/artifacts
+env_vars:
+- MAPBOX_API_KEY
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.11
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+is_signature_from_type_hint: false
+mlflow_version: 3.3.2
+model_id: m-30917ac2a72c4c8e80b879c0d5e5931e
+model_size_bytes: 76871512
+model_uuid: m-30917ac2a72c4c8e80b879c0d5e5931e
+prompts: null
+run_id: 31176a62fa91422cad17f6a22ae6e2e2
+saved_input_example_info:
+  artifact_path: input_example.json
+  serving_input_path: serving_input_example.json
+  type: json_object
+signature:
+  inputs: '[{"type": "long", "name": "bedrooms", "required": true}, {"type": "double",
+    "name": "bathrooms", "required": true}, {"type": "long", "name": "sqft_living",
+    "required": true}, {"type": "long", "name": "sqft_lot", "required": true}, {"type":
+    "double", "name": "floors", "required": true}, {"type": "long", "name": "sqft_above",
+    "required": true}, {"type": "long", "name": "sqft_basement", "required": true},
+    {"type": "double", "name": "ppltn_qty", "required": true}, {"type": "double",
+    "name": "medn_hshld_incm_amt", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-09-15 17:25:07.518174'

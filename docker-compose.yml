@@ -1,0 +1,56 @@
+version: '3'
+services:
+  api:
+    build:
+      context: .
+      dockerfile: images/api/Dockerfile
+    depends_on:
+      - mlflow
+    volumes:
+      - ./data:/app/data
+      - ./model:/app/model
+      - ./.mlruns:/mlflow
+    environment:
+      MODEL_DIR: /app/model
+      DATA_DIR: /app/data
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports:
+      - "8000:8000"
+    networks:
+      - app-net
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: images/dashboard/Dockerfile
+    depends_on:
+      - api
+      - mlflow
+    volumes:
+      - ./data:/app/data
+      - ./model:/app/model
+      - ./.mlruns:/mlflow
+    environment:
+      MODEL_DIR: /app/model
+      DATA_DIR: /app/data
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      API_BASE_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    networks:
+      - app-net
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: images/mlflow/Dockerfile
+    volumes:
+      - ./.mlruns:/mlflow
+    ports:
+      - "5000:5000"
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge

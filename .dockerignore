@@ -1,0 +1,57 @@
+# Version control
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+LICENSE
+
+# Local development files
+.env
+.env.local
+
+# Build artifacts (keep model/ but exclude temp files)
+*.log
+*.tmp
+
+# MLflow local runs (excluded since we use volumes)
+.mlruns/
+
+# Test files (not needed in production images)
+tests/
+
+# Development configs
+pytest.ini
+.gitattributes
+
+# Docker files from other contexts
+images/*/
+docker-compose*.yml
+Dockerfile
